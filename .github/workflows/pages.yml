@@ -1,0 +1,94 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site and MobileCLIP model
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          rm -rf _site
+          mkdir -p _site/models/Xenova/mobileclip_s0/onnx
+
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+
+          MODEL_DIR="_site/models/Xenova/mobileclip_s0"
+          BASE="https://huggingface.co/Xenova/mobileclip_s0/resolve/main"
+
+          download() {
+            remote="$1"
+            local_path="$2"
+            echo "Downloading ${remote}"
+            curl \
+              --fail \
+              --location \
+              --retry 4 \
+              --retry-delay 3 \
+              --connect-timeout 30 \
+              "${BASE}/${remote}" \
+              --output "${local_path}"
+          }
+
+          download "config.json" "${MODEL_DIR}/config.json"
+          download "preprocessor_config.json" "${MODEL_DIR}/preprocessor_config.json"
+          download "tokenizer.json" "${MODEL_DIR}/tokenizer.json"
+          download "tokenizer_config.json" "${MODEL_DIR}/tokenizer_config.json"
+          download "LICENSE" "${MODEL_DIR}/LICENSE"
+
+          # q8 text model + fp32 vision model.
+          # MobileCLIP's current Transformers.js config keeps the vision model at fp32.
+          download "onnx/text_model_quantized.onnx" \
+            "${MODEL_DIR}/onnx/text_model_quantized.onnx"
+
+          download "onnx/vision_model.onnx" \
+            "${MODEL_DIR}/onnx/vision_model.onnx"
+
+          echo "Checking model hashes..."
+          echo "b8557b10e5c23a0126c6d2e6eba48d240484979007917d128953b31618a04211  ${MODEL_DIR}/onnx/text_model_quantized.onnx" | sha256sum --check
+          echo "17d3c037b1d488c10c50e09f6009ea5a198caef4e0e8f4ea5617b7cb2d067ac0  ${MODEL_DIR}/onnx/vision_model.onnx" | sha256sum --check
+
+          echo "Published site size:"
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
