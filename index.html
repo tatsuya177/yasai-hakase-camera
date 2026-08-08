@@ -547,6 +547,375 @@
     .s2 { top: 54px; right: 82px; transform: scale(.62) rotate(20deg); }
     .s3 { bottom: 54px; right: 24px; transform: scale(.78) rotate(45deg); }
 
+
+    .btn-teach {
+      background: linear-gradient(#ffd94f, #f3b91e);
+      color: #685000;
+    }
+
+    .learning-status {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border: 3px solid #d9edf7;
+      border-radius: 20px;
+      background: rgba(255,255,255,.82);
+    }
+
+    .learning-status-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      color: #297293;
+      font-weight: 1000;
+      font-size: 13px;
+    }
+
+    .learning-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #eef7fa;
+      color: #66818e;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .learning-badge.ready {
+      background: #e8f7e8;
+      color: #328344;
+    }
+
+    .learning-counts {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 8px;
+      color: #476978;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .teach-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(10, 48, 68, .74);
+      backdrop-filter: blur(7px);
+    }
+
+    .teach-modal[hidden] {
+      display: none;
+    }
+
+    .teach-dialog {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: calc(100vh - 36px);
+      overflow-y: auto;
+      border: 5px solid white;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(255,216,77,.32) 0 62px, transparent 63px),
+        linear-gradient(180deg, #f5fcff, #fffef4);
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+      padding: 24px;
+    }
+
+    .teach-close {
+      position: absolute;
+      top: 13px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: #e8f3f7;
+      color: #54717e;
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 1000;
+    }
+
+    .teach-step {
+      text-align: center;
+    }
+
+    .teach-step[hidden] {
+      display: none;
+    }
+
+    .teach-icon {
+      font-size: 58px;
+      line-height: 1;
+      margin: 4px 0 8px;
+    }
+
+    .teach-title {
+      margin: 0;
+      color: #0d74b7;
+      font-size: clamp(25px, 5vw, 38px);
+      line-height: 1.2;
+      font-weight: 1000;
+    }
+
+    .teach-subtitle {
+      margin: 10px auto 18px;
+      max-width: 560px;
+      color: #56717f;
+      line-height: 1.65;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .teach-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .teach-choice {
+      border: 4px solid white;
+      border-radius: 24px;
+      padding: 22px 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(0,0,0,.08);
+      font-weight: 1000;
+      transition: transform .12s ease;
+    }
+
+    .teach-choice:active {
+      transform: translateY(3px);
+    }
+
+    .teach-choice.cabbage {
+      background: #eaf8e9;
+      color: #2e8542;
+    }
+
+    .teach-choice.lettuce {
+      background: #f1fae7;
+      color: #62952d;
+    }
+
+    .teach-choice-emoji {
+      display: block;
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .teach-choice-name {
+      display: block;
+      font-size: 21px;
+    }
+
+    .teach-choice-count {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #647c87;
+    }
+
+    .teach-video-shell {
+      position: relative;
+      width: min(560px, 100%);
+      margin: 17px auto 12px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 6px solid var(--blue);
+      border-radius: 26px;
+      background: #173747;
+    }
+
+    #teachVideo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .teach-focus {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 64%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border: 4px dashed rgba(255,255,255,.9);
+      border-radius: 28%;
+      pointer-events: none;
+    }
+
+    .teach-focus-label {
+      position: absolute;
+      left: 50%;
+      bottom: 15px;
+      transform: translateX(-50%);
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(13,56,77,.78);
+      color: white;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .teach-progress {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0 6px;
+    }
+
+    .teach-dot {
+      width: 20px;
+      height: 20px;
+      border: 3px solid #badce9;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .teach-dot.done {
+      border-color: #39a957;
+      background: #55c56c;
+      box-shadow: inset 0 0 0 3px white;
+    }
+
+    .teach-progress-text {
+      color: #557381;
+      font-size: 13px;
+      font-weight: 1000;
+    }
+
+    .teach-guidance {
+      min-height: 50px;
+      margin: 10px auto 14px;
+      max-width: 520px;
+      color: #365d70;
+      font-size: 15px;
+      line-height: 1.55;
+      font-weight: 900;
+    }
+
+    .teach-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .btn-soft {
+      background: #edf5f8;
+      color: #54717e;
+      box-shadow: 0 4px 0 rgba(0,0,0,.08);
+    }
+
+    .teach-reset-link {
+      margin-top: 18px;
+      border: 0;
+      background: transparent;
+      color: #8899a1;
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .reset-confirm {
+      margin-top: 16px;
+      padding: 16px;
+      border: 3px solid #ffd0d3;
+      border-radius: 20px;
+      background: #fff5f5;
+    }
+
+    .reset-confirm[hidden] {
+      display: none;
+    }
+
+    .reset-confirm strong {
+      display: block;
+      color: #c1444c;
+      margin-bottom: 8px;
+    }
+
+    .teach-toast {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 10010;
+      transform: translate(-50%, -50%) scale(.9);
+      opacity: 0;
+      pointer-events: none;
+      padding: 18px 28px;
+      border: 5px solid white;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #684f00;
+      box-shadow: 0 14px 40px rgba(0,0,0,.22);
+      font-size: 23px;
+      font-weight: 1000;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .teach-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .teach-done-box {
+      max-width: 500px;
+      margin: 18px auto;
+      padding: 18px;
+      border: 4px solid #d9edf7;
+      border-radius: 24px;
+      background: white;
+    }
+
+    .teach-done-count {
+      margin: 8px 0;
+      color: #346b80;
+      font-size: 18px;
+      font-weight: 1000;
+    }
+
+    @media (max-width: 620px) {
+      .teach-dialog {
+        padding: 19px 14px;
+        border-radius: 25px;
+      }
+
+      .teach-choice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .teach-choice {
+        padding: 14px 10px;
+      }
+
+      .teach-choice-emoji {
+        display: inline;
+        font-size: 34px;
+        margin-right: 7px;
+      }
+
+      .teach-choice-name {
+        display: inline;
+        font-size: 18px;
+      }
+
+      .teach-choice-count {
+        margin-top: 7px;
+      }
+    }
+
     @media (max-width: 820px) {
       body { padding: 14px 10px 32px; }
       .topbar { align-items: flex-start; }
@@ -605,7 +974,19 @@
         <div class="camera-controls">
           <button id="startBtn" class="btn btn-primary">📷 カメラを はじめる</button>
           <button id="judgeBtn" class="btn btn-secondary" disabled>✨ いま見分ける！</button>
+          <button id="teachBtn" class="btn btn-teach" disabled>🎓 AIに教える</button>
           <div id="status" class="status">AIの準備をしています…</div>
+        </div>
+
+        <div class="learning-status">
+          <div class="learning-status-head">
+            <span>🎓 AIのおぼえたもの</span>
+            <span id="learningBadge" class="learning-badge">まだ教えてもらっていません</span>
+          </div>
+          <div class="learning-counts">
+            <span>🥬 キャベツ <strong id="cabbageLearnCount">0</strong>/5</span>
+            <span>🌿 レタス <strong id="lettuceLearnCount">0</strong>/5</span>
+          </div>
         </div>
       </div>
 
@@ -633,7 +1014,7 @@
         </div>
 
         <div class="ai-scores">
-          <div class="ai-scores-title">AIがくらべた近さ（参考）</div>
+          <div id="scoreTitle" class="ai-scores-title">AIがくらべた近さ（参考）</div>
           <div class="ai-score-grid">
             <div class="ai-score-item">
               <span class="ai-score-name">キャベツ</span>
@@ -698,10 +1079,90 @@
         <h2>🔒 カメラについて</h2>
         <p>
           判定はブラウザの中で行います。カメラ映像をサーバーへ送る処理は入れていません。
-          AI判定はブラウザの中で行います。MobileCLIPモデルはこのWebサイトから読み込み、カメラ画像をサーバーへ送信する処理はありません。
+          MobileCLIPモデルはこのWebサイトから読み込みます。教えた内容は画像ではなく特徴量だけを、このブラウザ内に保存します。
         </p>
       </article>
     </section>
+
+
+    <div id="teachModal" class="teach-modal" hidden>
+      <div class="teach-dialog">
+        <button id="teachCloseBtn" class="teach-close" aria-label="閉じる">×</button>
+
+        <section id="teachSelectStep" class="teach-step">
+          <div class="teach-icon">🎓</div>
+          <h2 class="teach-title">AIに おしえてあげよう！</h2>
+          <p class="teach-subtitle">
+            カメラに本物を見せて、「これはキャベツ」「これはレタス」と教えてね。
+            写真そのものではなく、AIが読み取った見た目の特徴だけをこのブラウザに覚えます。
+          </p>
+
+          <div class="teach-choice-grid">
+            <button id="teachCabbageBtn" class="teach-choice cabbage">
+              <span class="teach-choice-emoji">🥬</span>
+              <span class="teach-choice-name">キャベツを教える</span>
+              <span id="teachCabbageCount" class="teach-choice-count">0 / 5 まい</span>
+            </button>
+
+            <button id="teachLettuceBtn" class="teach-choice lettuce">
+              <span class="teach-choice-emoji">🌿</span>
+              <span class="teach-choice-name">レタスを教える</span>
+              <span id="teachLettuceCount" class="teach-choice-count">0 / 5 まい</span>
+            </button>
+          </div>
+
+          <button id="resetTrainingBtn" class="teach-reset-link">
+            🗑 おぼえた内容を わすれる
+          </button>
+
+          <div id="resetConfirm" class="reset-confirm" hidden>
+            <strong>ほんとうに わすれていい？</strong>
+            <div id="resetSummary">🥬 キャベツ 0枚　🌿 レタス 0枚</div>
+            <div class="teach-actions">
+              <button id="resetCancelBtn" class="btn btn-soft">やめる</button>
+              <button id="resetYesBtn" class="btn btn-secondary">わすれる</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="teachCaptureStep" class="teach-step" hidden>
+          <div id="teachCaptureIcon" class="teach-icon">🥬</div>
+          <h2 id="teachCaptureTitle" class="teach-title">キャベツを おしえてね！</h2>
+
+          <div class="teach-video-shell">
+            <video id="teachVideo" autoplay muted playsinline></video>
+            <div class="teach-focus"></div>
+            <div id="teachFocusLabel" class="teach-focus-label">キャベツを ここに！</div>
+          </div>
+
+          <div id="teachProgress" class="teach-progress"></div>
+          <div id="teachProgressText" class="teach-progress-text">0 / 5 まい</div>
+          <div id="teachGuidance" class="teach-guidance">正面から、大きく見せてね！</div>
+
+          <div class="teach-actions">
+            <button id="teachCaptureBtn" class="btn btn-teach">📸 これはキャベツ！</button>
+            <button id="teachBackBtn" class="btn btn-soft">← もどる</button>
+          </div>
+        </section>
+
+        <section id="teachDoneStep" class="teach-step" hidden>
+          <div class="teach-icon">🎉</div>
+          <h2 id="teachDoneTitle" class="teach-title">キャベツを おぼえたよ！</h2>
+
+          <div class="teach-done-box">
+            <div id="teachDoneCount" class="teach-done-count">🥬 × 5</div>
+            <div>AIはかせが ちょっと かしこくなりました！</div>
+          </div>
+
+          <div class="teach-actions">
+            <button id="teachDoneNextBtn" class="btn btn-teach">🌿 つぎはレタス！</button>
+            <button id="teachDoneJudgeBtn" class="btn btn-primary">🔍 判定してみる</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="teachToast" class="teach-toast">✨ おぼえたよ！</div>
 
     <canvas id="analysisCanvas" class="hidden-canvas" width="224" height="224"></canvas>
   </main>
@@ -720,8 +1181,6 @@
 
     "use strict";
 
-    // GitHub Pages上のローカルモデルだけを使う。
-    // 利用者のブラウザからHugging Faceへモデルを取りに行かない。
     env.allowLocalModels = true;
     env.allowRemoteModels = false;
     env.localModelPath = "./models/";
@@ -729,6 +1188,8 @@
 
     const MODEL_ID = "Xenova/mobileclip_s0";
     const MODEL_BASE = "./models/Xenova/mobileclip_s0/";
+    const STORAGE_KEY = "yasaiHakaseTraining_v1";
+    const TRAIN_TARGET = 5;
 
     const REQUIRED_MODEL_FILES = [
       "config.json",
@@ -788,6 +1249,7 @@
 
     const startBtn = document.getElementById("startBtn");
     const judgeBtn = document.getElementById("judgeBtn");
+    const teachBtn = document.getElementById("teachBtn");
     const statusEl = document.getElementById("status");
     const placeholder = document.getElementById("cameraPlaceholder");
 
@@ -798,10 +1260,48 @@
     const meterFill = document.getElementById("meterFill");
     const reasonList = document.getElementById("reasonList");
 
+    const scoreTitle = document.getElementById("scoreTitle");
     const cabbageScoreEl = document.getElementById("cabbageScore");
     const lettuceScoreEl = document.getElementById("lettuceScore");
     const otherScoreEl = document.getElementById("otherScore");
     const debug = document.getElementById("debug");
+
+    const learningBadge = document.getElementById("learningBadge");
+    const cabbageLearnCount = document.getElementById("cabbageLearnCount");
+    const lettuceLearnCount = document.getElementById("lettuceLearnCount");
+
+    const teachModal = document.getElementById("teachModal");
+    const teachCloseBtn = document.getElementById("teachCloseBtn");
+    const teachSelectStep = document.getElementById("teachSelectStep");
+    const teachCaptureStep = document.getElementById("teachCaptureStep");
+    const teachDoneStep = document.getElementById("teachDoneStep");
+
+    const teachCabbageBtn = document.getElementById("teachCabbageBtn");
+    const teachLettuceBtn = document.getElementById("teachLettuceBtn");
+    const teachCabbageCount = document.getElementById("teachCabbageCount");
+    const teachLettuceCount = document.getElementById("teachLettuceCount");
+
+    const resetTrainingBtn = document.getElementById("resetTrainingBtn");
+    const resetConfirm = document.getElementById("resetConfirm");
+    const resetSummary = document.getElementById("resetSummary");
+    const resetCancelBtn = document.getElementById("resetCancelBtn");
+    const resetYesBtn = document.getElementById("resetYesBtn");
+
+    const teachVideo = document.getElementById("teachVideo");
+    const teachCaptureIcon = document.getElementById("teachCaptureIcon");
+    const teachCaptureTitle = document.getElementById("teachCaptureTitle");
+    const teachFocusLabel = document.getElementById("teachFocusLabel");
+    const teachProgress = document.getElementById("teachProgress");
+    const teachProgressText = document.getElementById("teachProgressText");
+    const teachGuidance = document.getElementById("teachGuidance");
+    const teachCaptureBtn = document.getElementById("teachCaptureBtn");
+    const teachBackBtn = document.getElementById("teachBackBtn");
+
+    const teachDoneTitle = document.getElementById("teachDoneTitle");
+    const teachDoneCount = document.getElementById("teachDoneCount");
+    const teachDoneNextBtn = document.getElementById("teachDoneNextBtn");
+    const teachDoneJudgeBtn = document.getElementById("teachDoneJudgeBtn");
+    const teachToast = document.getElementById("teachToast");
 
     let tokenizer = null;
     let textModel = null;
@@ -814,6 +1314,22 @@
     let cameraReady = false;
     let judging = false;
     let autoTimer = null;
+
+    let teachingActive = false;
+    let teachingBusy = false;
+    let teachingKind = null;
+
+    let trainingData = {
+      version: 1,
+      model: MODEL_ID,
+      cabbage: [],
+      lettuce: []
+    };
+
+    let personalPrototypes = {
+      cabbage: null,
+      lettuce: null
+    };
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -834,10 +1350,138 @@
       return Number.isFinite(value) ? Math.round(value * 100) + "%" : "--";
     }
 
+    function normalizeVector(vector) {
+      let sumSq = 0;
+      for (const value of vector) sumSq += value * value;
+      const norm = Math.sqrt(sumSq) || 1;
+      return Array.from(vector, value => value / norm);
+    }
+
+    function averageNormalizedVectors(vectors) {
+      if (!vectors.length) return null;
+
+      const result = new Array(vectors[0].length).fill(0);
+
+      for (const vector of vectors) {
+        for (let i = 0; i < vector.length; i++) {
+          result[i] += Number(vector[i]) || 0;
+        }
+      }
+
+      for (let i = 0; i < result.length; i++) {
+        result[i] /= vectors.length;
+      }
+
+      return normalizeVector(result);
+    }
+
+    function roundedVector(vector) {
+      return Array.from(vector, value =>
+        Math.round(Number(value) * 1_000_000) / 1_000_000
+      );
+    }
+
+    function loadTrainingData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+
+        const parsed = JSON.parse(raw);
+
+        if (
+          parsed &&
+          parsed.version === 1 &&
+          parsed.model === MODEL_ID &&
+          Array.isArray(parsed.cabbage) &&
+          Array.isArray(parsed.lettuce)
+        ) {
+          trainingData = {
+            version: 1,
+            model: MODEL_ID,
+            cabbage: parsed.cabbage.slice(0, TRAIN_TARGET),
+            lettuce: parsed.lettuce.slice(0, TRAIN_TARGET)
+          };
+        }
+      } catch (error) {
+        console.warn("Could not load training data:", error);
+      }
+    }
+
+    function saveTrainingData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trainingData));
+      } catch (error) {
+        console.warn("Could not save training data:", error);
+      }
+    }
+
+    function recomputePersonalPrototypes() {
+      personalPrototypes.cabbage =
+        trainingData.cabbage.length
+          ? averageNormalizedVectors(trainingData.cabbage)
+          : null;
+
+      personalPrototypes.lettuce =
+        trainingData.lettuce.length
+          ? averageNormalizedVectors(trainingData.lettuce)
+          : null;
+    }
+
+    function hasBothPersonalClasses() {
+      return Boolean(
+        personalPrototypes.cabbage &&
+        personalPrototypes.lettuce
+      );
+    }
+
+    function trainingComplete() {
+      return (
+        trainingData.cabbage.length >= TRAIN_TARGET &&
+        trainingData.lettuce.length >= TRAIN_TARGET
+      );
+    }
+
+    function updateLearningUI() {
+      const c = trainingData.cabbage.length;
+      const l = trainingData.lettuce.length;
+
+      cabbageLearnCount.textContent = c;
+      lettuceLearnCount.textContent = l;
+      teachCabbageCount.textContent = `${c} / ${TRAIN_TARGET} まい`;
+      teachLettuceCount.textContent = `${l} / ${TRAIN_TARGET} まい`;
+
+      resetSummary.textContent = `🥬 キャベツ ${c}枚　🌿 レタス ${l}枚`;
+
+      teachCabbageBtn.querySelector(".teach-choice-name").textContent =
+        c >= TRAIN_TARGET ? "キャベツを教えなおす" : "キャベツを教える";
+
+      teachLettuceBtn.querySelector(".teach-choice-name").textContent =
+        l >= TRAIN_TARGET ? "レタスを教えなおす" : "レタスを教える";
+
+      if (trainingComplete()) {
+        learningBadge.textContent = "AI学習済み";
+        learningBadge.classList.add("ready");
+      } else if (c > 0 || l > 0) {
+        learningBadge.textContent = "おぼえ中";
+        learningBadge.classList.remove("ready");
+      } else {
+        learningBadge.textContent = "まだ教えてもらっていません";
+        learningBadge.classList.remove("ready");
+      }
+    }
+
     function updateScorePanel(scores = {}) {
-      cabbageScoreEl.textContent = pct(scores.cabbageProb);
-      lettuceScoreEl.textContent = pct(scores.lettuceProb);
-      otherScoreEl.textContent = pct(scores.otherProb);
+      if (scores.personalized) {
+        scoreTitle.textContent = "教えてもらった見本との近さ";
+        cabbageScoreEl.textContent = pct(scores.displayCabbage);
+        lettuceScoreEl.textContent = pct(scores.displayLettuce);
+        otherScoreEl.textContent = pct(scores.otherProb);
+      } else {
+        scoreTitle.textContent = "AIがくらべた近さ（参考）";
+        cabbageScoreEl.textContent = pct(scores.cabbageProb);
+        lettuceScoreEl.textContent = pct(scores.lettuceProb);
+        otherScoreEl.textContent = pct(scores.otherProb);
+      }
     }
 
     function updateDebug(scores = {}, personScore = NaN, features = {}) {
@@ -845,9 +1489,10 @@
         <span>MobileCLIP</span><span>${classEmbeddings ? "ready" : "loading"}</span>
         <span>person detector</span><span>${personModel ? "ready" : "loading / optional"}</span>
         <span>person detector score</span><span>${pct(personScore)}</span>
-        <span>cabbage cosine</span><span>${Number.isFinite(scores.cabbage) ? scores.cabbage.toFixed(4) : "--"}</span>
-        <span>lettuce cosine</span><span>${Number.isFinite(scores.lettuce) ? scores.lettuce.toFixed(4) : "--"}</span>
-        <span>human cosine</span><span>${Number.isFinite(scores.human) ? scores.human.toFixed(4) : "--"}</span>
+        <span>cabbage text cosine</span><span>${Number.isFinite(scores.cabbage) ? scores.cabbage.toFixed(4) : "--"}</span>
+        <span>lettuce text cosine</span><span>${Number.isFinite(scores.lettuce) ? scores.lettuce.toFixed(4) : "--"}</span>
+        <span>cabbage taught cosine</span><span>${Number.isFinite(scores.personalCabbage) ? scores.personalCabbage.toFixed(4) : "--"}</span>
+        <span>lettuce taught cosine</span><span>${Number.isFinite(scores.personalLettuce) ? scores.personalLettuce.toFixed(4) : "--"}</span>
         <span>other best</span><span>${Number.isFinite(scores.otherBest) ? scores.otherBest.toFixed(4) : "--"}</span>
         <span>green ratio</span><span>${pct(features.greenRatio)}</span>
       `;
@@ -864,7 +1509,7 @@
 
       setReasons([
         "AIモデルをこのWebサイトから読み込んでいるよ。",
-        "初回は約90MBあるので、通信環境によって少し時間がかかるよ。"
+        "初回は大きめのモデルなので、通信環境によって少し時間がかかるよ。"
       ]);
     }
 
@@ -876,10 +1521,17 @@
       confidenceText.textContent = "--";
       meterFill.style.width = "0%";
 
-      setReasons([
-        "人間・キャベツ・レタスのどれにも、十分はっきり似ていなかったよ。",
-        "見せたいものを白い点線の中央に、大きく映してみてね。"
-      ]);
+      if (hasBothPersonalClasses()) {
+        setReasons([
+          "教えてもらったキャベツにもレタスにも、十分はっきり似ていなかったよ。",
+          "AIは何でも知っているわけじゃないんだ。見せたいものを中央に大きく映してみてね。"
+        ]);
+      } else {
+        setReasons([
+          "人間・キャベツ・レタスのどれにも、十分はっきり似ていなかったよ。",
+          "見せたいものを白い点線の中央に、大きく映してみてね。"
+        ]);
+      }
     }
 
     function renderHuman(score, source = "人間を見つけるAI") {
@@ -900,24 +1552,30 @@
 
     function renderVegetable(kind, scores, features) {
       const isCabbage = kind === "cabbage";
-      const a = isCabbage ? scores.cabbage : scores.lettuce;
-      const b = isCabbage ? scores.lettuce : scores.cabbage;
-
-      // cosine差を、子ども向けの「見分けスコア」へ変換。
-      // 校正済み確率ではなく、2候補の差を見やすくした値。
-      const diff = Math.max(0, a - b);
+      const finalA = isCabbage ? scores.finalCabbage : scores.finalLettuce;
+      const finalB = isCabbage ? scores.finalLettuce : scores.finalCabbage;
+      const diff = Math.max(0, finalA - finalB);
       const displayScore = clamp(Math.round(58 + diff * 900), 58, 96);
 
       resultEmoji.textContent = isCabbage ? "🥬" : "🌿";
-      resultPrefix.textContent = displayScore >= 74 ? "AIはかせは こう思う！" : "たぶん こっち！";
+      resultPrefix.textContent =
+        displayScore >= 74 ? "AIはかせは こう思う！" : "たぶん こっち！";
       resultName.textContent = isCabbage ? "キャベツ" : "レタス";
       resultName.className = "result-name " + kind;
       confidenceText.textContent = displayScore + "%";
       meterFill.style.width = displayScore + "%";
 
-      const comparisonReason = isCabbage
-        ? "「丸く、葉がぎゅっと重なったキャベツ」という見た目のほうに近かったよ。"
-        : "「葉がふわっと広がり、ふちが波打つレタス」という見た目のほうに近かったよ。";
+      let comparisonReason;
+
+      if (scores.personalized) {
+        comparisonReason = isCabbage
+          ? "前に教えてもらったキャベツの見た目によく似ていたよ！"
+          : "前に教えてもらったレタスの見た目によく似ていたよ！";
+      } else {
+        comparisonReason = isCabbage
+          ? "「丸く、葉がぎゅっと重なったキャベツ」という見た目のほうに近かったよ。"
+          : "「葉がふわっと広がり、ふちが波打つレタス」という見た目のほうに近かったよ。";
+      }
 
       let shapeReason;
       if (features.greenEdgeDensity > 0.14) {
@@ -925,7 +1583,9 @@
       } else if (features.greenEdgeDensity < 0.07) {
         shapeReason = "緑の部分が比較的なめらかにまとまって見えているよ。";
       } else {
-        shapeReason = "葉の細かさだけでは決めにくいので、AIの画像比較を主な手がかりにしたよ。";
+        shapeReason = scores.personalized
+          ? "葉の細かさだけでなく、教えてもらった実物との似かたを主な手がかりにしたよ。"
+          : "葉の細かさだけでは決めにくいので、AIの画像比較を主な手がかりにしたよ。";
       }
 
       setReasons([comparisonReason, shapeReason]);
@@ -941,9 +1601,7 @@
             cache: "no-store"
           });
 
-          if (!response.ok) {
-            missing.push(relativePath);
-          }
+          if (!response.ok) missing.push(relativePath);
         } catch {
           missing.push(relativePath);
         }
@@ -952,31 +1610,6 @@
       if (missing.length) {
         throw new Error("MISSING_MODEL:" + missing.join("|"));
       }
-    }
-
-    function normalizeVector(vector) {
-      let sumSq = 0;
-      for (const value of vector) sumSq += value * value;
-      const norm = Math.sqrt(sumSq) || 1;
-      return Array.from(vector, value => value / norm);
-    }
-
-    function averageNormalizedVectors(vectors) {
-      if (!vectors.length) return [];
-
-      const result = new Array(vectors[0].length).fill(0);
-
-      for (const vector of vectors) {
-        for (let i = 0; i < vector.length; i++) {
-          result[i] += vector[i];
-        }
-      }
-
-      for (let i = 0; i < result.length; i++) {
-        result[i] /= vectors.length;
-      }
-
-      return normalizeVector(result);
     }
 
     async function buildClassEmbeddings() {
@@ -998,14 +1631,12 @@
 
       const { text_embeds } = await textModel(textInputs);
       const vectors = text_embeds.normalize().tolist();
-
       const embeddings = {};
 
       for (const className of CLASS_ORDER) {
         const [start, end] = ranges[className];
-        embeddings[className] = averageNormalizedVectors(
-          vectors.slice(start, end)
-        );
+        embeddings[className] =
+          averageNormalizedVectors(vectors.slice(start, end));
       }
 
       return embeddings;
@@ -1015,11 +1646,9 @@
       try {
         renderWaiting();
         setStatus("GitHub Pages上のAIモデルを確認しています…");
-
         await checkModelFiles();
 
         setStatus("AIのことば側を読み込み中…");
-
         tokenizer = await AutoTokenizer.from_pretrained(MODEL_ID, {
           local_files_only: true
         });
@@ -1030,13 +1659,10 @@
         });
 
         setStatus("AIの画像側を読み込み中…");
-
         processor = await AutoProcessor.from_pretrained(MODEL_ID, {
           local_files_only: true
         });
 
-        // MobileCLIP公式モデル設定はvision側をfp32にしている。
-        // キャベツ/レタスの微妙な差を優先して、その設定を維持する。
         visionModel = await CLIPVisionModelWithProjection.from_pretrained(MODEL_ID, {
           dtype: "fp32",
           local_files_only: true
@@ -1045,10 +1671,11 @@
         setStatus("キャベツとレタスの特徴を覚えています…");
         classEmbeddings = await buildClassEmbeddings();
 
+        judgeBtn.disabled = !cameraReady;
+        teachBtn.disabled = false;
         updateDebug();
 
         if (cameraReady) {
-          judgeBtn.disabled = false;
           renderUnknown();
           setStatus("AIはかせの準備OK！ 自動で見分けるよ。");
           startAutoJudge();
@@ -1073,23 +1700,18 @@
         meterFill.style.width = "0%";
 
         if (message.startsWith("MISSING_MODEL:")) {
-          const missing = message
-            .replace("MISSING_MODEL:", "")
-            .split("|")
-            .filter(Boolean);
-
           resultName.textContent = "公開モデルが たりないよ";
-          setStatus(`GitHub Pages上でAIモデルが ${missing.length} 個見つかりません。`);
+          setStatus("GitHub Pages上でAIモデルが見つかりません。");
           setReasons([
             "GitHub Actionsの「Deploy GitHub Pages」が最後まで成功しているか確認してね。",
-            `見つからない例：${missing.slice(0, 2).join("、")}`
+            "モデルファイルが公開サイトに含まれている必要があるよ。"
           ]);
         } else {
           resultName.textContent = "もう一度ためしてね";
           setStatus("AIモデルの読み込みに失敗しました。ページを再読み込みしてみてください。");
           setReasons([
             "初回は大きめのAIモデルを読み込むので、安定したネット接続で試してね。",
-            "それでもだめなら、ブラウザの開発者ツール（Console）に詳しいエラーが出るよ。"
+            "それでもだめなら、ブラウザのConsoleに詳しいエラーが出るよ。"
           ]);
         }
       }
@@ -1106,7 +1728,6 @@
 
         updateDebug();
       } catch (error) {
-        // 人間検出は補助機能。失敗してもMobileCLIPだけで続ける。
         console.warn("Person detector unavailable:", error);
       }
     }
@@ -1134,6 +1755,7 @@
         });
 
         video.srcObject = stream;
+        teachVideo.srcObject = stream;
         await video.play();
 
         cameraReady = true;
@@ -1174,6 +1796,7 @@
       autoTimer = setInterval(() => {
         if (
           !document.hidden &&
+          !teachingActive &&
           classEmbeddings &&
           cameraReady &&
           stream &&
@@ -1193,7 +1816,6 @@
       const sx = (vw - side) / 2;
       const sy = (vh - side) / 2;
 
-      // 表示はCSSで左右反転、AIへ渡す画像は元の向き。
       ctx.drawImage(
         video,
         sx, sy, side, side,
@@ -1258,10 +1880,10 @@
 
       return {
         greenRatio: pixelCount ? greenPixels / pixelCount : 0,
-        greenEdgeDensity: greenComparisons
-          ? greenEdges / greenComparisons
-          : 0,
-        brightness: pixelCount ? brightnessSum / pixelCount : 0
+        greenEdgeDensity:
+          greenComparisons ? greenEdges / greenComparisons : 0,
+        brightness:
+          pixelCount ? brightnessSum / pixelCount : 0
       };
     }
 
@@ -1285,22 +1907,32 @@
       }
     }
 
-    async function classifyWithMobileCLIP() {
+    async function getCurrentImageEmbedding() {
       if (!drawCenterCrop(0.84)) return null;
 
       const features = analyzeVisualFeatures();
       const image = RawImage.fromCanvas(canvas);
       const imageInputs = await processor(image);
       const { image_embeds } = await visionModel(imageInputs);
+      const vector = image_embeds.normalize().tolist()[0];
 
-      const imageVector = image_embeds.normalize().tolist()[0];
+      return {
+        vector: normalizeVector(vector),
+        features
+      };
+    }
+
+    async function classifyWithMobileCLIP() {
+      const imageInfo = await getCurrentImageEmbedding();
+      if (!imageInfo) return null;
+
+      const { vector: imageVector, features } = imageInfo;
 
       const cosine = {};
       for (const className of CLASS_ORDER) {
         cosine[className] = dot(imageVector, classEmbeddings[className]);
       }
 
-      // 表示用スコア。温度を抑えて、100%張り付きになりにくくする。
       const displayLogits = CLASS_ORDER.map(
         className => 22 * cosine[className]
       );
@@ -1320,21 +1952,56 @@
         0
       );
 
+      let personalized = false;
+      let personalCabbage = NaN;
+      let personalLettuce = NaN;
+
+      let finalCabbage = cosine.cabbage;
+      let finalLettuce = cosine.lettuce;
+      let displayCabbage = probByClass.cabbage;
+      let displayLettuce = probByClass.lettuce;
+
+      if (hasBothPersonalClasses()) {
+        personalized = true;
+
+        personalCabbage = dot(imageVector, personalPrototypes.cabbage);
+        personalLettuce = dot(imageVector, personalPrototypes.lettuce);
+
+        // 教えてもらった実物を90%、一般的な言葉の知識を10%だけ残す。
+        // これにより、MobileCLIP固有の「キャベツ寄り」バイアスをかなり弱める。
+        finalCabbage = personalCabbage * 0.90 + cosine.cabbage * 0.10;
+        finalLettuce = personalLettuce * 0.90 + cosine.lettuce * 0.10;
+
+        const personalPair = softmax([
+          38 * finalCabbage,
+          38 * finalLettuce
+        ]);
+
+        displayCabbage = personalPair[0];
+        displayLettuce = personalPair[1];
+      }
+
       return {
         scores: {
           ...cosine,
           otherBest,
+          otherProb,
           cabbageProb: probByClass.cabbage,
           lettuceProb: probByClass.lettuce,
           humanProb: probByClass.human,
-          otherProb
+          personalized,
+          personalCabbage,
+          personalLettuce,
+          finalCabbage,
+          finalLettuce,
+          displayCabbage,
+          displayLettuce
         },
         features
       };
     }
 
     function decide(scores, features, personScore) {
-      // 専用person検出は最優先。
       if (personScore >= 0.54) {
         return {
           kind: "human",
@@ -1344,16 +2011,24 @@
       }
 
       const vegKind =
-        scores.cabbage >= scores.lettuce
+        scores.finalCabbage >= scores.finalLettuce
           ? "cabbage"
           : "lettuce";
 
-      const vegTop = Math.max(scores.cabbage, scores.lettuce);
-      const vegOther = Math.min(scores.cabbage, scores.lettuce);
+      const vegTop = Math.max(
+        scores.finalCabbage,
+        scores.finalLettuce
+      );
+
+      const vegOther = Math.min(
+        scores.finalCabbage,
+        scores.finalLettuce
+      );
+
       const vegGap = vegTop - vegOther;
 
-      // COCO-SSDが準備できなくてもMobileCLIPで人を拾う。
       if (
+        !scores.personalized &&
         scores.human > vegTop + 0.010 &&
         scores.human > scores.otherBest - 0.004
       ) {
@@ -1364,11 +2039,47 @@
         };
       }
 
-      // 重要：判定できないフレームでは必ずunknownに戻す。
-      const tooLittleGreen = features.greenRatio < 0.035;
-      const backgroundTooClose = scores.otherBest >= vegTop - 0.004;
-      const vegetableDifferenceTooSmall = vegGap < 0.0045;
+      const tooLittleGreen = features.greenRatio < 0.030;
       const veryDark = features.brightness < 30;
+
+      if (scores.personalized) {
+        const personalBest = Math.max(
+          scores.personalCabbage,
+          scores.personalLettuce
+        );
+
+        const personalGap = Math.abs(
+          scores.personalCabbage - scores.personalLettuce
+        );
+
+        // 教えてもらった見本同士でも差がほとんど無い、
+        // またはどちらの見本にも遠い場合は無理に答えない。
+        const taughtTooFar = personalBest < 0.58;
+        const taughtAmbiguous = personalGap < 0.0065;
+
+        // 背景の方が明らかに強い場合のみ「そのほか」を優先。
+        const backgroundClearlyWins =
+          scores.otherBest > Math.max(scores.cabbage, scores.lettuce) + 0.018 &&
+          personalBest < 0.72;
+
+        if (
+          tooLittleGreen ||
+          veryDark ||
+          taughtTooFar ||
+          taughtAmbiguous ||
+          backgroundClearlyWins
+        ) {
+          return { kind: "unknown" };
+        }
+
+        return { kind: vegKind };
+      }
+
+      const backgroundTooClose =
+        scores.otherBest >= vegTop - 0.004;
+
+      const vegetableDifferenceTooSmall =
+        vegGap < 0.0045;
 
       if (
         tooLittleGreen ||
@@ -1383,7 +2094,10 @@
     }
 
     async function judgeFrame(showBusyText = true) {
-      if (!classEmbeddings || !stream || !cameraReady || judging) return;
+      if (!classEmbeddings || !stream || !cameraReady || judging || teachingActive) {
+        return;
+      }
+
       if (video.readyState < 2) return;
 
       judging = true;
@@ -1429,8 +2143,6 @@
         }
       } catch (error) {
         console.error("Inference error:", error);
-
-        // エラーでも古い判定を残さない。
         renderUnknown("うまく 見えなかったよ");
         setStatus("判定中にエラーが起きました。もう一度ためしてみてね。");
       } finally {
@@ -1438,6 +2150,302 @@
         judgeBtn.disabled = !(classEmbeddings && stream && cameraReady);
       }
     }
+
+    // ---------------------------------------------------------------
+    // AIに教えるモード
+    // ---------------------------------------------------------------
+    const guidanceByCount = [
+      "正面から、大きく見せてね！",
+      "少し右に向けて、もう一度見せてね！",
+      "今度は少し左に向けてみよう！",
+      "少し近づけたり、距離を変えてみよう！",
+      "最後の1枚！ いちばん分かりやすく見せてね！"
+    ];
+
+    function kindName(kind) {
+      return kind === "cabbage" ? "キャベツ" : "レタス";
+    }
+
+    function kindEmoji(kind) {
+      return kind === "cabbage" ? "🥬" : "🌿";
+    }
+
+    function showTeachStep(step) {
+      teachSelectStep.hidden = step !== "select";
+      teachCaptureStep.hidden = step !== "capture";
+      teachDoneStep.hidden = step !== "done";
+    }
+
+    function showTeachToast(message = "✨ おぼえたよ！") {
+      teachToast.textContent = message;
+      teachToast.classList.add("show");
+
+      setTimeout(() => {
+        teachToast.classList.remove("show");
+      }, 850);
+    }
+
+    function updateTeachCaptureUI() {
+      if (!teachingKind) return;
+
+      const samples = trainingData[teachingKind];
+      const count = samples.length;
+      const name = kindName(teachingKind);
+      const emoji = kindEmoji(teachingKind);
+
+      teachCaptureIcon.textContent = emoji;
+      teachCaptureTitle.textContent = `${name}を おしえてね！`;
+      teachFocusLabel.textContent = `${name}を ここに！`;
+      teachCaptureBtn.textContent = `📸 これは${name}！`;
+
+      teachProgress.innerHTML = Array.from(
+        { length: TRAIN_TARGET },
+        (_, i) => `<span class="teach-dot ${i < count ? "done" : ""}"></span>`
+      ).join("");
+
+      teachProgressText.textContent = `${count} / ${TRAIN_TARGET} まい`;
+      teachGuidance.textContent =
+        guidanceByCount[Math.min(count, TRAIN_TARGET - 1)];
+    }
+
+    async function openTeachMode() {
+      if (!classEmbeddings) {
+        setStatus("AIモデルの準備が終わってから教えてね。");
+        return;
+      }
+
+      if (!cameraReady) {
+        await startCamera();
+      }
+
+      if (!cameraReady) return;
+
+      teachingActive = true;
+      clearInterval(autoTimer);
+
+      teachVideo.srcObject = stream;
+      teachModal.hidden = false;
+      resetConfirm.hidden = true;
+      updateLearningUI();
+      showTeachStep("select");
+    }
+
+    function closeTeachMode() {
+      teachModal.hidden = true;
+      teachingActive = false;
+      teachingBusy = false;
+      teachingKind = null;
+      resetConfirm.hidden = true;
+
+      if (classEmbeddings && cameraReady) {
+        renderUnknown();
+        setStatus("AIはかせの準備OK！ 自動で見分けるよ。");
+        startAutoJudge();
+      }
+    }
+
+    function beginTeaching(kind) {
+      if (!["cabbage", "lettuce"].includes(kind)) return;
+
+      if (trainingData[kind].length >= TRAIN_TARGET) {
+        const name = kindName(kind);
+        const ok = window.confirm(
+          `${name}はもう5枚おぼえています。\n今の${name}を忘れて、5枚教えなおしますか？`
+        );
+
+        if (!ok) return;
+
+        trainingData[kind] = [];
+        saveTrainingData();
+        recomputePersonalPrototypes();
+        updateLearningUI();
+      }
+
+      teachingKind = kind;
+      updateTeachCaptureUI();
+      showTeachStep("capture");
+    }
+
+    async function captureTeachingSample() {
+      if (
+        teachingBusy ||
+        !teachingKind ||
+        !visionModel ||
+        !processor
+      ) {
+        return;
+      }
+
+      teachingBusy = true;
+      teachCaptureBtn.disabled = true;
+      teachBackBtn.disabled = true;
+
+      const originalGuidance = teachGuidance.textContent;
+      teachGuidance.textContent = "じーっ… AIが見た目の特徴を覚えています！";
+
+      try {
+        const imageInfo = await getCurrentImageEmbedding();
+
+        if (!imageInfo) {
+          throw new Error("camera frame unavailable");
+        }
+
+        const { vector, features } = imageInfo;
+
+        if (features.brightness < 28) {
+          teachGuidance.textContent =
+            "ちょっと暗いみたい。もう少し明るい場所で見せてね！";
+          return;
+        }
+
+        if (features.greenRatio < 0.018) {
+          teachGuidance.textContent =
+            "野菜が小さいかも。白い点線の中に、もっと大きく映してね！";
+          return;
+        }
+
+        trainingData[teachingKind].push(
+          roundedVector(vector)
+        );
+
+        if (trainingData[teachingKind].length > TRAIN_TARGET) {
+          trainingData[teachingKind] =
+            trainingData[teachingKind].slice(0, TRAIN_TARGET);
+        }
+
+        saveTrainingData();
+        recomputePersonalPrototypes();
+        updateLearningUI();
+        updateTeachCaptureUI();
+        showTeachToast("✨ おぼえたよ！");
+
+        if (trainingData[teachingKind].length >= TRAIN_TARGET) {
+          setTimeout(() => {
+            showTeachDone(teachingKind);
+          }, 650);
+        }
+      } catch (error) {
+        console.error("Teaching capture error:", error);
+        teachGuidance.textContent =
+          "うまく覚えられなかったよ。もう一度見せてね！";
+      } finally {
+        teachingBusy = false;
+        teachCaptureBtn.disabled = false;
+        teachBackBtn.disabled = false;
+
+        if (
+          teachingKind &&
+          trainingData[teachingKind].length < TRAIN_TARGET &&
+          teachGuidance.textContent.includes("覚えています")
+        ) {
+          teachGuidance.textContent = originalGuidance;
+        }
+      }
+    }
+
+    function showTeachDone(kind) {
+      teachingKind = kind;
+
+      const name = kindName(kind);
+      const emoji = kindEmoji(kind);
+      const otherKind = kind === "cabbage" ? "lettuce" : "cabbage";
+
+      teachDoneTitle.textContent = `${name}を おぼえたよ！`;
+      teachDoneCount.textContent = `${emoji} × ${trainingData[kind].length}`;
+
+      if (trainingData[otherKind].length < TRAIN_TARGET) {
+        teachDoneNextBtn.hidden = false;
+        teachDoneNextBtn.textContent =
+          `${kindEmoji(otherKind)} つぎは${kindName(otherKind)}！`;
+        teachDoneNextBtn.dataset.nextKind = otherKind;
+      } else {
+        teachDoneNextBtn.hidden = true;
+        teachDoneNextBtn.dataset.nextKind = "";
+      }
+
+      showTeachStep("done");
+    }
+
+    function forgetAllTraining() {
+      trainingData = {
+        version: 1,
+        model: MODEL_ID,
+        cabbage: [],
+        lettuce: []
+      };
+
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {}
+
+      recomputePersonalPrototypes();
+      updateLearningUI();
+      updateScorePanel();
+
+      resetConfirm.hidden = true;
+      showTeachToast("🧹 わすれたよ");
+
+      renderUnknown();
+    }
+
+    teachBtn.addEventListener("click", openTeachMode);
+    teachCloseBtn.addEventListener("click", closeTeachMode);
+
+    teachCabbageBtn.addEventListener(
+      "click",
+      () => beginTeaching("cabbage")
+    );
+
+    teachLettuceBtn.addEventListener(
+      "click",
+      () => beginTeaching("lettuce")
+    );
+
+    teachCaptureBtn.addEventListener(
+      "click",
+      captureTeachingSample
+    );
+
+    teachBackBtn.addEventListener("click", () => {
+      teachingKind = null;
+      updateLearningUI();
+      showTeachStep("select");
+    });
+
+    teachDoneNextBtn.addEventListener("click", () => {
+      const nextKind = teachDoneNextBtn.dataset.nextKind;
+      if (nextKind) beginTeaching(nextKind);
+    });
+
+    teachDoneJudgeBtn.addEventListener(
+      "click",
+      closeTeachMode
+    );
+
+    resetTrainingBtn.addEventListener("click", () => {
+      resetConfirm.hidden = false;
+    });
+
+    resetCancelBtn.addEventListener("click", () => {
+      resetConfirm.hidden = true;
+    });
+
+    resetYesBtn.addEventListener(
+      "click",
+      forgetAllTraining
+    );
+
+    teachModal.addEventListener("click", event => {
+      if (event.target === teachModal) {
+        closeTeachMode();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !teachModal.hidden) {
+        closeTeachMode();
+      }
+    });
 
     startBtn.addEventListener("click", startCamera);
     judgeBtn.addEventListener("click", () => judgeFrame(true));
@@ -1449,6 +2457,10 @@
         stream.getTracks().forEach(track => track.stop());
       }
     });
+
+    loadTrainingData();
+    recomputePersonalPrototypes();
+    updateLearningUI();
 
     loadPersonModelInBackground();
     loadMobileCLIP();
